@@ -24,7 +24,7 @@ print("\nLoan status distribution:")
 print(df['loan_status'].value_counts())
 
 # Fill missing values if any (simple approach)
-df.fillna(method='ffill', inplace=True)
+df.ffill(inplace=True)
 
 # Encode categorical variables
 label_encoders = {}

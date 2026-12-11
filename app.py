@@ -6,7 +6,7 @@ import json
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__, static_folder='', template_folder='')
-app.secret_key = 'your-secret-key-change-in-production'
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-fallback-key')
 CORS(app)
 
 # Simple user storage (in production, use a proper database)
